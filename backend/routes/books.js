@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { list, create, update, remove } from "../controllers/books.js";
+import { auth, wrap } from "../middleware/auth.js";
+const router = Router();
+router.use(auth);
+router.get("/", wrap(list));
+router.post("/", wrap(create));
+router.put("/:id", wrap(update));
+router.delete("/:id", wrap(remove));
+export default router;
