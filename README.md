@@ -2,12 +2,11 @@
 
 Folio is a full-stack personal reading space for organizing books, tracking reading progress and managing a private collection through a responsive dashboard.
 
-
-
 ## Project links
 
-- GitHub repository: **Pending — add repository URL**
-- Live application: **Pending — add deployed frontend URL**
+- GitHub repository: https://github.com/ANANDKUMAR051/folio-book-manager
+- Live application: https://folio-book-manager.vercel.app/
+- Backend API: https://folio-backend-pwvd.onrender.com/
 
 ## Features
 
@@ -28,7 +27,7 @@ Folio is a full-stack personal reading space for organizing books, tracking read
 | Backend | Node.js, Express |
 | Database | MongoDB, Mongoose |
 | Authentication | JWT, bcryptjs, HTTP-only cookies |
-| Planned hosting | Vercel, Render, MongoDB Atlas |
+| Hosting | Vercel, Render, MongoDB Atlas |
 
 ## Project structure
 
@@ -183,16 +182,19 @@ npm start
 
 Keep the backend and database running when testing the production frontend.
 
-## Deployment plan
+## Deployment
 
-1. Create a MongoDB Atlas database and configure database access for the backend.
-2. Deploy the `backend` directory as a Render web service using `npm install` and `npm start`.
-3. Configure Render environment variables: `MONGODB_URI`, a fresh `JWT_SECRET`, `FRONTEND_URL` (the exact deployed frontend origin) and `NODE_ENV=production`. Use the hosting service's assigned port.
-4. Deploy the `frontend` directory to Vercel with `API_URL` set to the deployed backend HTTPS URL.
-5. Verify registration, login, logout, book operations, filters and user isolation on the live application.
-6. Update the project links above with the actual repository and deployed URL.
+| Component | Platform | Configuration |
+| --- | --- | --- |
+| Frontend | Vercel | Root: `frontend`; build: `npm run build` |
+| Backend | Render | Root: `backend`; build: `npm ci`; start: `node server.js` |
+| Database | MongoDB Atlas | Free cluster, Mumbai region |
 
-Deployment and live verification are pending.
+The frontend uses `API_URL=https://folio-backend-pwvd.onrender.com` to proxy API requests. The backend requires `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL=https://folio-book-manager.vercel.app`, `NODE_ENV=production` and the assigned port. Database credentials and JWT secrets are configured privately in the hosting environment. Atlas network access includes the Render outbound IP ranges.
+
+The application has been deployed. All 15 live manual checklist items were marked complete, including authentication, book operations, filters, persistence, user isolation and mobile responsiveness. These results are user-reported, not an independent audit.
+
+The free Render instance may take 50 seconds or more to respond after inactivity. Local and cloud databases are separate.
 
 ## Limitations and future improvements
 
